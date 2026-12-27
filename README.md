@@ -1,2 +1,25 @@
-# MusaedAssistant
-Zero-cost Arabic &amp; English 3-layer Android AI assistant (Jetpack Compose + Local NLU + App Launcher + Music Player)
+# مساعد (Musaed) — تطبيق المساعد الشخصي لأندرويد (نسخة MVP بدون تكلفة)
+
+تطبيق أندرويد مبني بـ **Kotlin + Jetpack Compose** ومقسم إلى 3 طبقات واضحة تماماً كما خططت:
+
+1. **الواجهة (`ui/`):**
+   - شاشة شات تدعم العربية (RTL) والإنجليزية، مع إظهار الأمر المستنتج (`open_app(...)`, `play_music(...)`) في كل رد.
+   - زرار مايك مدمج يستخدم `SpeechRecognizer` المجاني في أندرويد (مع دعم العامية المصرية `ar-EG`).
+   - شريط مشغل موسيقى مصغر (`MiniMusicPlayerBar`) للتحكم الفوري في الأغاني المحلية.
+   - شاشة إعدادات لاختيار العقل وتخصيص ألقاب التطبيقات (مثل ربط كلمة "شغلي" بتطبيق معين).
+
+2. **العقل (`brain/`):**
+   - **الوضع الافتراضي (مجاني 100% وأوفلاين):** `LocalNluBrainEngine` + `AppMatcher` لفهم العامية المصرية والإنجليزية، ومطابقة أسماء التطبيقات والأغاني بذكاء بدون إنترنت أو API.
+   - **Gemini API (اختياري - الباقة المجانية):** `GeminiBrainEngine` مع Function Calling ويرجع تلقائياً للوضع المحلي لو مفيش إنترنت.
+   - **Ollama محلي (اختياري - مجاني 100%):** `OllamaBrainEngine` للاتصال بموديل مفتوح المصدر على جهازك/شبكتك.
+
+3. **التنفيذ (`executor/`):**
+   - `AppLauncherExecutor`: اكتشاف التطبيقات عبر `<queries>` (متوافق مع Android 11+ بدون صلاحيات مقيدة) وفتحها.
+   - `MusicPlayerManager`: فحص أغاني الموبايل عبر `MediaStore` وتشغيلها داخل التطبيق بـ `MediaPlayer`، أو التحويل التلقائي ليوتيوب/سبوتيفاي لو الأغنية مش محفوظة على الجهاز.
+   - `CommandExecutor` و `SpeechManager`: تنفيذ أوامر البحث والنطق الاختياري (`TextToSpeech`).
+
+## التشغيل في Android Studio
+1. افتح مجلد `MusaedAssistant` في **Android Studio**.
+2. انتظر Gradle Sync حتى ينتهي.
+3. شغّل التطبيق على موبايلك (Android 8.0 / API 26 أو أحدث) أو Emulator.
+4. أو استخدم ملف الـ Debug APK المبني جاهزاً في `app/build/outputs/apk/debug/app-debug.apk`.
